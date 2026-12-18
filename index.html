@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card Design Gallery | Emerging Tech Course Website</title>
+<meta name="description" content="Student card designs from MEDD 8860 Assignment 3: expanding the HKU admission system card game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+      <span><span class="brand-t">Emerging Technologies in STEM Education</span><span class="brand-s">HKU Faculty of Education</span></span>
+    </a>
+    <div class="nav-links"><a href="#about">About</a><a href="#gallery">Gallery</a></div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg"></div><div class="hero-pat"></div>
+    <div class="wrap hero-in">
+      <span class="badge">Assignment 3 Showcase</span>
+      <h1><span class="grad">Card Design Gallery</span></h1>
+      <p class="lede">New cards created by the MEDD 8860 class to expand the HKU admission system game. Each set adds new roles, actions or events to model parts of the system the original game left out.</p>
+      <div class="stats">
+        <div><b id="nSets">32</b><span>card sets</span></div>
+        <div><b id="nPages">211</b><span>pages of designs</span></div>
+      </div>
+    </div>
+    <div class="hero-fade"></div>
+  </section>
+
+  <div class="wrap-narrow body">
+    <section id="about" class="panel callout">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></div>
+      <div>
+        <h2>About this gallery</h2>
+        <p>After playing the admission system game in class, each student looked for what was missing, wrote instructions for an extension pack and designed at least five new cards. Some kept the style of the original deck, others built a whole new look. Sets are shown in no particular order, and names have been removed. Click any set to look through all of its pages.</p>
+      </div>
+    </section>
+  </div>
+
+  <section id="gallery" class="wrap gallery-sec">
+    <div class="sec-head">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      <h2>The card sets</h2>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+      <div><p class="ft">Master of Education</p><p class="fs">Emerging Technologies in STEM Education</p></div>
+    </div>
+    <p class="fs">Some card artwork was made with generative AI tools, as acknowledged by the designers.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-top">
+    <div><span class="badge" id="lbSet"></span><h3 id="lbTitle"></h3></div>
+    <div class="lb-ctrl"><span id="lbCount" class="muted"></span><button class="btn-ghost" id="lbClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  </div>
+  <div class="lb-stage">
+    <button class="nav-btn prev" id="lbPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <img id="lbImg" alt="">
+    <button class="nav-btn next" id="lbNext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <div class="lb-strip" id="lbStrip"></div>
+</div>
+
+<script src="sets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
