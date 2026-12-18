@@ -5,7 +5,7 @@ document.getElementById('nSets').textContent=S.length;
 document.getElementById('nPages').textContent=S.reduce((a,s)=>a+s.pages.length,0);
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 grid.innerHTML=S.map((s,i)=>`<button class="set" data-i="${i}" aria-label="Open set ${pad(s.id)}: ${esc(s.title)}">
-<div class="thumb"><img src="${s.pages[0].thumb}" alt="Card designs from set ${pad(s.id)}, ${esc(s.title)}" loading="lazy" width="${s.pages[0].w}" height="${s.pages[0].h}">
+<div class="thumb"><img src="${s.pages[s.cover].thumb}" alt="Card designs from set ${pad(s.id)}, ${esc(s.title)}" loading="lazy" width="${s.pages[s.cover].w}" height="${s.pages[s.cover].h}">
 <span class="count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>${s.pages.length} ${s.pages.length>1?'pages':'page'}</span></div>
 <div class="set-body"><span class="set-num">Set ${pad(s.id)}</span><h3>${esc(s.title)}</h3>
 <div class="tags">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${s.miro?'<span class="tag miro">Made on Miro</span>':''}</div>
@@ -17,7 +17,7 @@ document.getElementById('lbCount').textContent=`${k+1} / ${cur.pages.length}`;
 document.getElementById('lbPrev').disabled=k===0;document.getElementById('lbNext').disabled=k===cur.pages.length-1;
 [...strip.children].forEach((b,j)=>b.classList.toggle('on',j===k));strip.children[k]&&strip.children[k].scrollIntoView({block:'nearest',inline:'center'});
 if(cur.pages[k+1]){const n=new Image();n.src=cur.pages[k+1].full}}
-function open(i,btn){cur=S[i];k=0;last=btn;document.getElementById('lbSet').textContent='Set '+pad(cur.id);document.getElementById('lbTitle').textContent=cur.title;
+function open(i,btn){cur=S[i];k=cur.cover||0;last=btn;document.getElementById('lbSet').textContent='Set '+pad(cur.id);document.getElementById('lbTitle').textContent=cur.title;
 strip.innerHTML=cur.pages.map((p,j)=>`<button aria-label="Page ${j+1}"><img src="${p.thumb}" alt="" loading="lazy"></button>`).join('');
 [...strip.children].forEach((b,j)=>b.onclick=()=>{k=j;show()});lb.hidden=false;document.body.style.overflow='hidden';show();document.getElementById('lbClose').focus()}
 function close(){lb.hidden=true;document.body.style.overflow='';img.src='';last&&last.focus()}

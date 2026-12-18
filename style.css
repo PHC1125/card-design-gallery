@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .foot-brand{display:flex;align-items:center;gap:12px}
 .foot-brand svg{width:20px;height:20px;color:var(--cyan)}
 .ft{color:#fff;font-weight:700;font-size:14px}.fs{font-size:12px}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(10,22,40,.97);display:flex;flex-direction:column}
+.lb{position:fixed;inset:0;z-index:100;background:#0A1628;display:flex;flex-direction:column}
 .lb[hidden]{display:none}
 .lb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 24px;border-bottom:1px solid var(--w10)}
 .lb-top h3{font-size:20px;font-weight:600;margin-top:6px}
